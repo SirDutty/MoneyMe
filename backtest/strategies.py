@@ -46,6 +46,7 @@ def prepare(df):
     atr5 = wilder_atr(g5["high"].to_numpy(), g5["low"].to_numpy(), g5["close"].to_numpy())
     _, j5 = np.unique(b5, return_inverse=True)
     atr_all = atr5[np.clip(j5 - 1, 0, None)]  # last completed 5-minute ATR
+    mtf = timeframe_features(df)
     days = []
     for d, g in df.groupby(df.index.date):
         if len(g) < 300:
@@ -59,8 +60,40 @@ def prepare(df):
         vsd = np.sqrt(np.maximum(np.cumsum(tp * tp * v) / cv - vwap**2, 0))
         mins = ((g.index.hour * 60 + g.index.minute) - 570).to_numpy()
         days.append({"date": d, "o": o, "h": h, "l": l, "c": c, "vwap": vwap, "vsd": vsd,
-                     "atr": atr_all[idx], "m": mins, "rsi": rsi_fast(c, 5)})
+                     "atr": atr_all[idx], "m": mins, "rsi": rsi_fast(c, 5),
+                     **{k: v[idx] for k, v in mtf.items()}})
     return days
+
+
+def completed(df, minutes):
+    """Bars of a higher timeframe, and for each 1-minute bar the index of the
+    last fully completed higher-timeframe bar (so nothing peeks ahead)."""
+    t = df.index.as_unit("s").asi8
+    b = t // (minutes * 60)
+    g = df.groupby(b).agg(high=("high", "max"), low=("low", "min"), close=("close", "last"))
+    _, j = np.unique(b, return_inverse=True)
+    return g, np.clip(j - 1, 0, None), j >= 1
+
+
+def timeframe_features(df):
+    """1-minute EMA 9, 5-minute EMA 20 / RSI 14 / 3-bar swing, 30-minute EMA trend."""
+    from backtest import ema_arr
+
+    g5, p5, ok5 = completed(df, 5)
+    c5 = g5["close"].to_numpy()
+    ema5 = ema_arr(c5, 20)
+    rsi5 = rsi_fast(c5, 14)
+    low3 = g5["low"].rolling(3, min_periods=1).min().to_numpy()
+    high3 = g5["high"].rolling(3, min_periods=1).max().to_numpy()
+    g30, p30, ok30 = completed(df, 30)
+    c30 = g30["close"].to_numpy()
+    out = {"e1": ema_arr(df["close"].to_numpy(), 9),
+           "ema5": ema5[p5], "rsi5": rsi5[p5], "low5": low3[p5], "high5": high3[p5]}
+    for n in (10, 20):
+        e = ema_arr(c30, n)
+        out[f"e30_{n}"] = np.where(ok30, e[p30], np.nan)
+        out[f"e30p_{n}"] = np.where(p30 >= 1, e[np.clip(p30 - 1, 0, None)], np.nan)
+    return out
 
 
 def rsi_fast(c, n):
@@ -124,7 +157,53 @@ def vwap_revert(D, i, st, p):
     return None
 
 
+def trend30(D, i, n):
+    e, ep, c = D[f"e30_{n}"][i], D[f"e30p_{n}"][i], D["c"][i]
+    if np.isnan(e) or np.isnan(ep):
+        return 0
+    return 1 if c > e and e > ep else -1 if c < e and e < ep else 0
+
+
+def mtf_pullback(D, i, st, p):
+    """1 / 5 / 30 minute pullback: the 30-minute EMA sets direction, the
+    5-minute chart must have pulled back (RSI dip or touch of its EMA 20),
+    and the 1-minute close crossing back over its EMA 9 is the trigger.
+    Stop below the last three 5-minute bars (or 0.5 ATR, whichever is wider)."""
+    m = D["m"][i]
+    if m < 15 or m > 360 or i < 6:
+        return None
+    a = D["atr"][i]
+    if not a or np.isnan(a):
+        return None
+    tr, c, e1 = trend30(D, i, p["trend"]), D["c"], D["e1"]
+    if tr == 0:
+        return None
+    if tr == 1:
+        pulled = D["rsi5"][i] < 45 if p["setup"] == "rsi" else D["l"][i - 5:i + 1].min() <= D["ema5"][i]
+        if pulled and c[i] > e1[i] and c[i - 1] <= e1[i - 1]:
+            return 1, min(D["low5"][i], c[i] - 0.5 * a), None, None
+    elif p["sides"] == "both":
+        pulled = D["rsi5"][i] > 55 if p["setup"] == "rsi" else D["h"][i - 5:i + 1].max() >= D["ema5"][i]
+        if pulled and c[i] < e1[i] and c[i - 1] >= e1[i - 1]:
+            return -1, max(D["high5"][i], c[i] + 0.5 * a), None, None
+    return None
+
+
+def mtf_revert(D, i, st, p):
+    """VWAP mean reversion, but only buying dips when the 30-minute trend is
+    up (and shorting pops only when it is down)."""
+    tr = trend30(D, i, 20)
+    sig = vwap_revert(D, i, st, p)
+    if sig and sig[0] == tr:
+        return sig
+    return None
+
+
 STRATS = {
+    "1/5/30 min pullback": (mtf_pullback, {"trend": [10, 20], "setup": ["rsi", "ema"], "R": [1.5, 2, 3],
+                                           "sides": ["long", "both"]}),
+    "1/5/30 min trend-filtered reversion": (mtf_revert, {"k": [1.5, 2, 2.5], "hold": [30, 60], "R": [0],
+                                                         "sides": ["long", "both"]}),
     "Opening range breakout": (orb, {"n": [5, 15, 30], "R": [1.5, 2, 3], "sides": ["long", "both"]}),
     "VWAP trend pullback": (vwap_pullback, {"k": [0.1, 0.25, 0.5], "R": [1.5, 2, 3], "sides": ["long", "both"]}),
     "VWAP mean reversion": (vwap_revert, {"k": [2, 2.5, 3], "hold": [30, 60], "R": [0], "sides": ["long", "both"]}),
