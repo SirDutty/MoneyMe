@@ -1,0 +1,105 @@
+strategy,stock,date,side,entry,exit,qty,pnl,why
+Opening range breakout,ARM,2026-11-24,short,163.1684,161.3506,38,69.07,end of day
+Opening range breakout,ARM,2026-11-25,long,150.2101,146.7553,44,-152.01,stop
+Opening range breakout,ARM,2026-11-30,short,172.8385,171.3857,51,74.1,end of day
+Opening range breakout,ARM,2026-12-01,long,177.8089,179.6901,57,107.23,end of day
+Opening range breakout,ARM,2026-12-02,long,178.5692,175.4522,49,-152.73,stop
+Opening range breakout,ARM,2026-12-02,short,172.9735,175.6278,58,-153.95,stop
+Opening range breakout,NVDA,2026-11-24,short,153.5782,155.1475,46,-72.19,end of day
+Opening range breakout,NVDA,2026-11-25,long,145.5827,143.0384,60,-152.66,stop
+Opening range breakout,NVDA,2026-11-30,long,150.4402,153.1684,81,220.98,end of day
+Opening range breakout,NVDA,2026-12-01,long,159.1195,157.1964,81,-155.78,stop
+Opening range breakout,NVDA,2026-12-02,short,150.3148,151.8662,99,-153.59,stop
+Opening range breakout,TSLA,2026-11-24,short,380.1998,385.4776,29,-153.06,stop
+Opening range breakout,TSLA,2026-11-25,short,358.2788,362.7637,34,-152.49,stop
+Opening range breakout,TSLA,2026-11-30,short,405.7385,412.151,24,-153.9,stop
+Opening range breakout,TSLA,2026-12-01,long,420.6702,416.0069,33,-153.89,stop
+Opening range breakout,TSLA,2026-12-02,long,422.3311,425.2679,35,102.79,end of day
+Opening range breakout,AAPL,2026-11-24,long,352.8813,353.4832,40,24.07,end of day
+Opening range breakout,AAPL,2026-11-25,short,347.2963,351.0554,41,-154.13,stop
+Opening range breakout,AAPL,2026-11-30,short,356.4717,354.3571,42,88.81,end of day
+Opening range breakout,SOFI,2026-11-24,long,13.0815,12.9785,1146,-118.13,stop
+Opening range breakout,SOFI,2026-11-24,short,12.8836,12.8464,1164,43.23,end of day
+Opening range breakout,SOFI,2026-11-25,long,12.4162,12.1739,635,-153.86,stop
+Opening range breakout,SOFI,2026-11-30,short,13.2284,13.3442,1133,-131.19,stop
+Opening range breakout,SOFI,2026-11-30,long,13.4417,13.4584,1115,18.56,end of day
+Opening range breakout,SOFI,2026-12-01,long,13.8568,13.7031,1021,-156.91,stop
+Opening range breakout,SOFI,2026-12-02,long,13.8569,13.8081,1082,-52.84,end of day
+Opening range breakout,MARA,2026-11-24,short,5.2224,5.3577,1131,-153.01,stop
+Opening range breakout,MARA,2026-11-25,long,5.2426,5.3949,821,125.02,end of day
+Opening range breakout,MARA,2026-11-30,long,6.013,5.7821,657,-151.7,stop
+Opening range breakout,MARA,2026-12-01,long,6.2081,6.1419,1012,-66.97,end of day
+Opening range breakout,MARA,2026-12-02,long,6.1981,6.4018,1326,270.11,end of day
+Opening range breakout,OSCR,2026-11-24,long,26.013,26.2069,377,73.1,end of day
+Opening range breakout,OSCR,2026-11-25,long,25.9129,27.2414,250,332.11,end of day
+Opening range breakout,OSCR,2026-11-30,short,27.1764,27.4537,551,-152.8,stop
+Opening range breakout,OSCR,2026-12-02,short,24.9375,25.4225,317,-153.72,stop
+Opening range breakout,IONQ,2026-11-24,long,23.3116,22.8836,360,-154.12,stop
+Opening range breakout,IONQ,2026-11-24,short,22.4538,22.4762,339,-7.62,end of day
+Opening range breakout,IONQ,2026-11-25,long,21.3307,22.8287,298,446.42,target
+Opening range breakout,IONQ,2026-11-30,long,26.8034,25.9157,171,-151.8,stop
+Opening range breakout,IONQ,2026-12-01,long,27.1035,26.6467,338,-154.42,stop
+Opening range breakout,IONQ,2026-12-02,long,27.707,28.8905,279,330.2,end of day
+VWAP trend pullback,ARM,2026-11-24,short,165.3973,158.5641,65,444.16,target
+VWAP trend pullback,ARM,2026-11-24,short,161.4742,163.347,83,-155.44,stop
+VWAP trend pullback,ARM,2026-11-30,short,172.0939,171.3857,87,61.62,end of day
+VWAP trend pullback,ARM,2026-12-01,long,176.4882,180.6088,84,346.13,target
+VWAP trend pullback,ARM,2026-12-02,short,175.1374,176.4626,85,-112.64,stop
+VWAP trend pullback,ARM,2026-12-02,long,175.8679,175.1512,85,-60.92,stop
+VWAP trend pullback,NVDA,2026-11-24,short,155.3873,155.1475,75,17.98,end of day
+VWAP trend pullback,NVDA,2026-11-25,long,144.2021,142.0962,73,-153.73,stop
+VWAP trend pullback,NVDA,2026-11-25,short,142.3588,144.028,93,-155.24,stop
+VWAP trend pullback,NVDA,2026-11-30,long,150.115,153.2585,99,311.2,target
+VWAP trend pullback,NVDA,2026-12-01,short,157.4312,158.5465,95,-105.95,stop
+VWAP trend pullback,NVDA,2026-12-01,long,159.1595,157.7264,94,-134.72,stop
+VWAP trend pullback,NVDA,2026-12-02,short,150.5697,151.8941,99,-131.12,stop
+VWAP trend pullback,NVDA,2026-12-02,short,150.8795,152.3161,99,-142.22,stop
+VWAP trend pullback,TSLA,2026-11-24,long,386.4331,384.6006,38,-69.63,stop
+VWAP trend pullback,TSLA,2026-11-24,short,377.2913,380.1273,39,-110.6,stop
+VWAP trend pullback,TSLA,2026-11-30,short,408.8944,412.4189,36,-126.88,stop
+VWAP trend pullback,TSLA,2026-12-01,long,419.5947,425.1418,35,194.15,target
+VWAP trend pullback,TSLA,2026-12-01,long,422.9746,423.819,35,29.55,end of day
+VWAP trend pullback,TSLA,2026-12-02,long,423.0164,421.4632,35,-54.36,stop
+VWAP trend pullback,TSLA,2026-12-02,long,423.2315,421.632,35,-55.98,stop
+VWAP trend pullback,AAPL,2026-11-24,long,351.6957,353.4832,42,75.07,end of day
+VWAP trend pullback,AAPL,2026-11-25,short,346.2968,347.8433,43,-66.5,stop
+VWAP trend pullback,AAPL,2026-11-30,short,355.6521,354.3571,42,54.39,end of day
+VWAP trend pullback,AAPL,2026-12-01,long,350.5552,349.5263,42,-43.21,stop
+VWAP trend pullback,AAPL,2026-12-01,short,350.2748,351.1612,42,-37.23,stop
+VWAP trend pullback,AAPL,2026-12-02,long,351.6357,350.6514,42,-41.34,stop
+VWAP trend pullback,SOFI,2026-11-24,long,13.0965,12.9823,1145,-130.76,stop
+VWAP trend pullback,SOFI,2026-11-24,short,12.8147,12.9168,1170,-119.51,stop
+VWAP trend pullback,SOFI,2026-11-25,long,12.2411,12.4613,1225,269.75,target
+VWAP trend pullback,SOFI,2026-11-30,short,13.3023,13.3459,1127,-49.09,stop
+VWAP trend pullback,SOFI,2026-11-30,long,13.4462,13.3733,1115,-81.29,stop
+VWAP trend pullback,SOFI,2026-12-01,long,13.8069,13.7029,1086,-112.92,stop
+VWAP trend pullback,SOFI,2026-12-01,long,13.9571,13.9012,1074,-59.98,stop
+VWAP trend pullback,SOFI,2026-12-02,long,13.8919,13.8055,1079,-93.26,stop
+VWAP trend pullback,SOFI,2026-12-02,long,13.917,13.8396,1077,-83.31,stop
+VWAP trend pullback,MARA,2026-11-24,short,5.1524,5.2161,2455,-156.35,stop
+VWAP trend pullback,MARA,2026-11-25,long,5.2276,5.4896,1700,445.3,target
+VWAP trend pullback,MARA,2026-11-30,short,5.8021,5.8563,2585,-140.1,stop
+VWAP trend pullback,MARA,2026-11-30,long,5.8679,5.7908,2021,-155.79,stop
+VWAP trend pullback,MARA,2026-12-01,long,6.2081,6.4711,1690,444.39,target
+VWAP trend pullback,MARA,2026-12-01,long,6.3682,6.318,2355,-118.2,stop
+VWAP trend pullback,MARA,2026-12-02,long,6.2881,6.4018,1763,200.37,end of day
+VWAP trend pullback,OSCR,2026-11-24,long,26.1931,25.7735,382,-160.28,stop
+VWAP trend pullback,OSCR,2026-11-25,long,25.5578,25.4031,586,-90.64,stop
+VWAP trend pullback,OSCR,2026-11-25,long,25.6328,26.3481,585,418.42,target
+VWAP trend pullback,OSCR,2026-11-30,short,27.3363,27.5316,548,-107.02,stop
+VWAP trend pullback,OSCR,2026-11-30,short,27.3913,27.5076,547,-63.6,stop
+VWAP trend pullback,OSCR,2026-12-01,short,25.1474,25.4651,491,-155.97,stop
+VWAP trend pullback,OSCR,2026-12-01,long,25.4177,25.1307,546,-156.68,stop
+VWAP trend pullback,OSCR,2026-12-02,short,25.1733,25.2902,595,-69.55,stop
+VWAP trend pullback,OSCR,2026-12-02,short,25.1174,25.2976,597,-107.58,stop
+VWAP trend pullback,IONQ,2026-11-24,short,22.5037,22.4762,666,18.32,end of day
+VWAP trend pullback,IONQ,2026-11-25,long,20.9805,21.5968,714,440.04,target
+VWAP trend pullback,IONQ,2026-11-30,long,25.928,26.5722,578,372.38,target
+VWAP trend pullback,IONQ,2026-11-30,long,26.4532,26.0856,423,-155.5,stop
+VWAP trend pullback,IONQ,2026-12-01,long,27.0535,26.7974,554,-141.87,stop
+VWAP trend pullback,IONQ,2026-12-01,long,27.5238,28.195,544,365.17,target
+VWAP trend pullback,IONQ,2026-12-02,long,27.6788,28.3627,541,369.96,target
+VWAP mean reversion,TSLA,2026-11-24,long,377.1185,378.9304,39,70.67,time
+VWAP mean reversion,SOFI,2026-11-30,long,13.1866,13.3092,1137,139.44,target
+VWAP mean reversion,OSCR,2026-12-02,long,24.9124,25.0175,602,63.23,time
+VWAP mean reversion,IONQ,2026-11-24,long,22.006,22.3788,581,216.6,time

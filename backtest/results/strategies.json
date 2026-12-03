@@ -1,0 +1,263 @@
+{
+  "Opening range breakout": {
+    "params": {
+      "n": 15,
+      "R": 3,
+      "sides": "both"
+    },
+    "train": {
+      "trades": 127,
+      "net": 3293.27,
+      "win_rate": 43.3,
+      "profit_factor": 1.36,
+      "avg_trade": 25.93
+    },
+    "test": {
+      "trades": 41,
+      "net": -1193.67,
+      "win_rate": 36.6,
+      "profit_factor": 0.66,
+      "avg_trade": -29.11
+    },
+    "today": {
+      "trades": 8,
+      "net": 36.27,
+      "win_rate": 37.5,
+      "profit_factor": 1.05,
+      "avg_trade": 4.53
+    },
+    "test_by_stock": {
+      "ARM": {
+        "trades": 6,
+        "net": -208.29,
+        "win_rate": 50.0,
+        "profit_factor": 0.55,
+        "avg_trade": -34.71
+      },
+      "NVDA": {
+        "trades": 5,
+        "net": -313.24,
+        "win_rate": 20.0,
+        "profit_factor": 0.41,
+        "avg_trade": -62.65
+      },
+      "TSLA": {
+        "trades": 5,
+        "net": -510.55,
+        "win_rate": 20.0,
+        "profit_factor": 0.17,
+        "avg_trade": -102.11
+      },
+      "AAPL": {
+        "trades": 3,
+        "net": -41.25,
+        "win_rate": 66.7,
+        "profit_factor": 0.73,
+        "avg_trade": -13.75
+      },
+      "SOFI": {
+        "trades": 7,
+        "net": -551.14,
+        "win_rate": 28.6,
+        "profit_factor": 0.1,
+        "avg_trade": -78.73
+      },
+      "MARA": {
+        "trades": 5,
+        "net": 23.45,
+        "win_rate": 40.0,
+        "profit_factor": 1.06,
+        "avg_trade": 4.69
+      },
+      "OSCR": {
+        "trades": 4,
+        "net": 98.69,
+        "win_rate": 50.0,
+        "profit_factor": 1.32,
+        "avg_trade": 24.67
+      },
+      "IONQ": {
+        "trades": 6,
+        "net": 308.66,
+        "win_rate": 33.3,
+        "profit_factor": 1.66,
+        "avg_trade": 51.44
+      }
+    }
+  },
+  "VWAP trend pullback": {
+    "params": {
+      "k": 0.5,
+      "R": 3,
+      "sides": "both"
+    },
+    "train": {
+      "trades": 164,
+      "net": -705.49,
+      "win_rate": 31.1,
+      "profit_factor": 0.95,
+      "avg_trade": -4.3
+    },
+    "test": {
+      "trades": 59,
+      "net": 611.39,
+      "win_rate": 32.2,
+      "profit_factor": 1.14,
+      "avg_trade": 10.36
+    },
+    "today": {
+      "trades": 13,
+      "net": -381.95,
+      "win_rate": 15.4,
+      "profit_factor": 0.6,
+      "avg_trade": -29.38
+    },
+    "test_by_stock": {
+      "ARM": {
+        "trades": 6,
+        "net": 522.91,
+        "win_rate": 50.0,
+        "profit_factor": 2.59,
+        "avg_trade": 87.15
+      },
+      "NVDA": {
+        "trades": 8,
+        "net": -493.8,
+        "win_rate": 25.0,
+        "profit_factor": 0.4,
+        "avg_trade": -61.73
+      },
+      "TSLA": {
+        "trades": 7,
+        "net": -193.75,
+        "win_rate": 28.6,
+        "profit_factor": 0.54,
+        "avg_trade": -27.68
+      },
+      "AAPL": {
+        "trades": 6,
+        "net": -58.82,
+        "win_rate": 33.3,
+        "profit_factor": 0.69,
+        "avg_trade": -9.8
+      },
+      "SOFI": {
+        "trades": 9,
+        "net": -460.37,
+        "win_rate": 11.1,
+        "profit_factor": 0.37,
+        "avg_trade": -51.15
+      },
+      "MARA": {
+        "trades": 7,
+        "net": 519.62,
+        "win_rate": 42.9,
+        "profit_factor": 1.91,
+        "avg_trade": 74.23
+      },
+      "OSCR": {
+        "trades": 9,
+        "net": -492.9,
+        "win_rate": 11.1,
+        "profit_factor": 0.46,
+        "avg_trade": -54.77
+      },
+      "IONQ": {
+        "trades": 7,
+        "net": 1268.5,
+        "win_rate": 71.4,
+        "profit_factor": 5.27,
+        "avg_trade": 181.21
+      }
+    }
+  },
+  "VWAP mean reversion": {
+    "params": {
+      "k": 2,
+      "hold": 30,
+      "R": 0,
+      "sides": "long"
+    },
+    "train": {
+      "trades": 31,
+      "net": 1495.01,
+      "win_rate": 54.8,
+      "profit_factor": 2.1,
+      "avg_trade": 48.23
+    },
+    "test": {
+      "trades": 4,
+      "net": 489.94,
+      "win_rate": 100.0,
+      "profit_factor": null,
+      "avg_trade": 122.49
+    },
+    "today": {
+      "trades": 1,
+      "net": 63.23,
+      "win_rate": 100.0,
+      "profit_factor": null,
+      "avg_trade": 63.23
+    },
+    "test_by_stock": {
+      "ARM": {
+        "trades": 0,
+        "net": 0.0,
+        "win_rate": null,
+        "profit_factor": null,
+        "avg_trade": null
+      },
+      "NVDA": {
+        "trades": 0,
+        "net": 0.0,
+        "win_rate": null,
+        "profit_factor": null,
+        "avg_trade": null
+      },
+      "TSLA": {
+        "trades": 1,
+        "net": 70.67,
+        "win_rate": 100.0,
+        "profit_factor": null,
+        "avg_trade": 70.67
+      },
+      "AAPL": {
+        "trades": 0,
+        "net": 0.0,
+        "win_rate": null,
+        "profit_factor": null,
+        "avg_trade": null
+      },
+      "SOFI": {
+        "trades": 1,
+        "net": 139.44,
+        "win_rate": 100.0,
+        "profit_factor": null,
+        "avg_trade": 139.44
+      },
+      "MARA": {
+        "trades": 0,
+        "net": 0.0,
+        "win_rate": null,
+        "profit_factor": null,
+        "avg_trade": null
+      },
+      "OSCR": {
+        "trades": 1,
+        "net": 63.23,
+        "win_rate": 100.0,
+        "profit_factor": null,
+        "avg_trade": 63.23
+      },
+      "IONQ": {
+        "trades": 1,
+        "net": 216.6,
+        "win_rate": 100.0,
+        "profit_factor": null,
+        "avg_trade": 216.6
+      }
+    }
+  },
+  "_source": "Yahoo Finance",
+  "_today": "2026-12-02"
+}
