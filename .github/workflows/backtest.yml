@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "backtest/backtest.py"
+      - "backtest/strategies.py"
       - ".github/workflows/backtest.yml"
 
 permissions:
@@ -29,6 +30,8 @@ jobs:
         run: pip install "yfinance>=0.2.50" pandas numpy
       - name: Run backtest
         run: python backtest/backtest.py
+      - name: Test day-trading strategies
+        run: python backtest/strategies.py
       - name: Commit report
         run: |
           git config user.name "github-actions[bot]"
